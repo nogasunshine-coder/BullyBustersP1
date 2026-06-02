@@ -578,6 +578,7 @@
 <!-- HEADER with SCORE BAR -->
 <header class="site-header">
   <div class="logo">🛡️ <span>Bully</span>Busters</div>
+  <input type="text" id="studentName" placeholder="✏️ שמך / Your name..." style="background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.35);border-radius:20px;padding:6px 14px;color:white;font-family:Nunito,sans-serif;font-size:0.88rem;font-weight:700;width:190px;outline:none;" oninput="localStorage.setItem('bullyBusters_studentName',this.value)">
   <div class="score-bar">
     <span>Score:</span>
     <div class="score-fill-wrap"><div class="score-fill" id="globalScoreFill" style="width:0%"></div></div>
@@ -1618,6 +1619,8 @@ function downloadMeme() {
 
 // ─── INIT ─────────────────────────────────────────────
 window.onload = () => {
+  const savedName = localStorage.getItem('bullyBusters_studentName');
+  if(savedName) document.getElementById('studentName').value = savedName;
   drawMeme();
   loadState();
 };
