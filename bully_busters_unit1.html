@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bully Busters – Unit 1: Introduction</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Heebo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #5C6BC0;
+    --primary-light: #7986CB;
+    --accent: #FF6F61;
+    --accent2: #43C59E;
+    --accent3: #FFD54F;
+    --bg: #F4F6FF;
+    --card: #ffffff;
+    --text: #2D3142;
+    --text-light: #6B7094;
+    --border: #E0E4F5;
+    --success: #43C59E;
+    --error: #EF5350;
+    --adiel: #29B6F6;
+    --shira: #66BB6A;
+    --uri: #EF5350;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(92,107,192,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: linear-gradient(135deg, var(--primary) 0%, #3949AB 100%);
+    color: white;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(57,73,171,0.3);
+    flex-wrap: wrap;
+    min-height: 64px;
+  }
+  .site-header .logo {
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .site-header .logo span { color: var(--accent3); }
+  .score-bar {
+    margin-left: auto;
+    background: rgba(255,255,255,0.15);
+    border-radius: 30px;
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .score-fill-wrap {
+    width: 120px;
+    height: 10px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .score-fill {
+    height: 100%;
+    background: var(--accent3);
+    border-radius: 10px;
+    transition: width 0.6s cubic-bezier(.4,0,.2,1);
+  }
+  .score-num { color: var(--accent3); font-size: 1rem; font-weight: 900; }
+
+  /* TABS */
+  .tabs-nav {
+    background: white;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 64px;
+    z-index: 99;
+  }
+  .tabs-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    padding: 14px 22px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-light);
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: -2px;
+  }
+  .tab-btn:hover { color: var(--primary); }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: #F0F2FF; }
+  .tab-score-badge {
+    background: var(--accent3);
+    color: #333;
+    border-radius: 12px;
+    padding: 1px 7px;
+    font-size: 0.75rem;
+    font-weight: 900;
+  }
+
+  /* CONTENT */
+  .tab-content { display: none; padding: 28px 20px; max-width: 860px; margin: 0 auto; }
+  .tab-content.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+  }
+  .card-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.8rem;
+  }
+
+  /* INSTRUCTIONS */
+  .instruction-block {
+    background: linear-gradient(135deg, #EEF0FF, #F4F6FF);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+  }
+  .instruction-block .en { font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .instruction-block .he { font-family: 'Heebo', sans-serif; color: var(--text-light); font-size: 0.9rem; direction: rtl; text-align: right; }
+
+  /* GRAMMAR BOX */
+  .grammar-box {
+    background: #E8F5E9;
+    border: 1.5px solid #A5D6A7;
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .grammar-box h3 { color: #2E7D32; font-size: 1rem; margin-bottom: 12px; }
+  .grammar-box .formula {
+    background: #C8E6C9;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 800;
+    color: #1B5E20;
+    margin: 8px 0;
+    font-size: 0.9rem;
+  }
+  .grammar-box .example { color: #C62828; font-weight: 700; margin: 6px 0 6px 20px; }
+  .grammar-box p { color: #3E2723; font-size: 0.92rem; line-height: 1.6; }
+
+  /* REMEMBER BOX */
+  .remember-box {
+    background: #E8F5E9;
+    border: 1.5px solid #A5D6A7;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin: 16px 0;
+  }
+  .remember-box h4 { color: #2E7D32; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .remember-box ul { list-style: none; padding: 0; }
+  .remember-box li { padding: 4px 0; color: #3E2723; font-size: 0.9rem; }
+  .remember-box li::before { content: "📚 "; }
+  .remember-box .highlight { font-weight: 800; color: #C62828; }
+  .remember-box .warning {
+    color: #1565C0;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+    margin-top: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  /* VIDEO */
+  .video-container {
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 16px 0;
+    background: #000;
+    aspect-ratio: 16/9;
+    position: relative;
+  }
+  .video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* DIALOGUE BOX */
+  .dialogue-bubble {
+    background: #E3F2FD;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 16px 0;
+    font-size: 0.95rem;
+    line-height: 1.9;
+  }
+  .dialogue-bubble .speaker-adiel { color: var(--adiel); font-weight: 800; }
+  .dialogue-bubble .speaker-shira { color: var(--shira); font-weight: 800; }
+  .dialogue-bubble .speaker-uri { color: var(--uri); font-weight: 800; }
+  .bold-term { font-weight: 800; text-decoration: underline; color: #1565C0; }
+
+  /* OPEN QUESTION */
+  .question-block {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .question-block .q-text { font-weight: 700; margin-bottom: 12px; font-size: 0.95rem; }
+  .question-block .q-text-he { font-family: 'Heebo', sans-serif; direction: rtl; text-align: right; font-size: 0.85rem; color: var(--text-light); margin-top: 4px; }
+  .question-block textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    resize: vertical;
+    min-height: 70px;
+    color: var(--text);
+    transition: border-color 0.2s;
+  }
+  .question-block textarea:focus { outline: none; border-color: var(--primary); }
+  .question-block textarea:disabled { background: #F8F9FF; color: var(--text-light); }
+
+  /* BUTTONS */
+  .btn {
+    padding: 9px 22px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.88rem;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: var(--primary-light); transform: translateY(-1px); }
+  .btn-primary:disabled { background: #C5CAE9; cursor: not-allowed; transform: none; }
+  .btn-success { background: var(--success); color: white; }
+  .btn-reset { background: #FFF3E0; color: #E65100; border: 1.5px solid #FFB74D; }
+  .btn-reset:hover { background: #FFE0B2; }
+
+  .btn-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 10px; flex-wrap: wrap; }
+  .btn-row-right { display: flex; justify-content: flex-end; margin-top: 10px; }
+
+  /* FEEDBACK */
+  .feedback-msg {
+    display: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-top: 8px;
+  }
+  .feedback-msg.correct { background: #E8F5E9; color: #2E7D32; display: block; }
+  .feedback-msg.incorrect { background: #FFEBEE; color: #C62828; display: block; }
+  .feedback-msg.saved { background: #E3F2FD; color: #1565C0; display: block; }
+
+  /* DROPDOWN INLINE */
+  .inline-select {
+    display: inline-block;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--text);
+    background: white;
+    cursor: pointer;
+    min-width: 90px;
+    vertical-align: middle;
+  }
+  .inline-select:focus { outline: none; border-color: var(--accent); }
+  .inline-select.correct { border-color: var(--success); background: #E8F5E9; color: #2E7D32; }
+  .inline-select.incorrect { border-color: var(--error); background: #FFEBEE; color: #C62828; }
+  .inline-select:disabled { background: #F5F5F5; cursor: not-allowed; }
+
+  /* DRAG BANK */
+  .word-bank {
+    background: #F8F9FF;
+    border: 1.5px dashed var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .word-bank h4 { font-size: 0.82rem; font-weight: 800; color: var(--text-light); margin-bottom: 10px; text-align: right; direction: rtl; font-family: 'Heebo', sans-serif; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: white;
+    border: 1.5px solid var(--primary-light);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+    color: var(--primary);
+  }
+  .chip:hover { background: #EEF0FF; transform: translateY(-1px); }
+  .chip.used { opacity: 0.4; pointer-events: none; }
+
+  .fill-blank {
+    display: inline-block;
+    border-bottom: 2px solid var(--primary);
+    min-width: 80px;
+    padding: 2px 6px;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.88rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.15s;
+    vertical-align: middle;
+  }
+  .fill-blank:hover { background: #EEF0FF; }
+  .fill-blank.filled { background: #E8EAF6; border-bottom-color: var(--primary); }
+  .fill-blank.correct { background: #E8F5E9; border-bottom-color: var(--success); color: var(--success); }
+  .fill-blank.incorrect { background: #FFEBEE; border-bottom-color: var(--error); color: var(--error); }
+
+  /* MATCHING */
+  .meme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0; }
+  @media (max-width: 600px) { .meme-grid { grid-template-columns: 1fr; } }
+  .meme-card {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s;
+  }
+  .meme-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
+  .meme-text {
+    background: #111;
+    color: white;
+    font-family: Impact, sans-serif;
+    font-size: 0.8rem;
+    text-align: center;
+    padding: 10px;
+    line-height: 1.4;
+    letter-spacing: 0.5px;
+  }
+  .meme-dropdown-row { padding: 10px; }
+  .meme-dropdown-row select {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  /* MEME CREATOR */
+  .meme-creator-wrap { background: #F8F9FF; border-radius: var(--radius); padding: 20px; }
+  .meme-canvas-wrap { position: relative; display: inline-block; }
+  .meme-canvas-wrap canvas { border-radius: 10px; max-width: 100%; display: block; }
+  .meme-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  @media (max-width: 500px) { .meme-controls { grid-template-columns: 1fr; } }
+  .meme-controls label { font-size: 0.82rem; font-weight: 700; color: var(--text-light); display: block; margin-bottom: 4px; }
+  .meme-controls input[type="text"], .meme-controls select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+  }
+  .meme-controls input[type="file"] { font-size: 0.82rem; }
+  .meme-btn-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+
+  /* INTRO SECTION STYLES */
+  .hero-intro {
+    background: linear-gradient(135deg, #3949AB 0%, #5C6BC0 100%);
+    color: white;
+    border-radius: 18px;
+    padding: 28px 28px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-intro::before {
+    content: '🛡️';
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 5rem;
+    opacity: 0.2;
+  }
+  .hero-intro h2 { font-size: 1.5rem; font-weight: 900; margin-bottom: 8px; }
+  .hero-intro p { opacity: 0.9; line-height: 1.6; font-size: 0.95rem; }
+
+  /* PAUSE & THINK */
+  .pause-think {
+    background: #F3E5F5;
+    border: 1.5px solid #CE93D8;
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 16px 0;
+  }
+  .pause-think h4 { color: #6A1B9A; font-weight: 800; margin-bottom: 12px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .pause-think p { color: #4A148C; font-weight: 600; margin-bottom: 12px; font-size: 0.95rem; }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .section-header .icon { font-size: 1.6rem; }
+  .section-header h2 { font-size: 1.2rem; font-weight: 900; color: var(--primary); }
+  .section-header h2 span { color: var(--accent); }
+
+  /* CHARACTERS INTRO */
+  .char-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 16px 0; }
+  @media (max-width: 500px) { .char-grid { grid-template-columns: 1fr; } }
+  .char-card {
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .char-adiel { background: #E3F2FD; border: 2px solid var(--adiel); color: #0D47A1; }
+  .char-shira { background: #E8F5E9; border: 2px solid var(--shira); color: #1B5E20; }
+  .char-uri { background: #FFEBEE; border: 2px solid var(--uri); color: #B71C1C; }
+  .char-elina { background: #FFF3E0; border: 2px solid #FFA726; color: #E65100; }
+  .char-card .char-emoji { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+  .char-card .char-name { font-size: 1rem; font-weight: 900; margin-bottom: 4px; }
+
+  /* PROGRESS tracker */
+  .tab-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .tab-title { font-size: 1.3rem; font-weight: 900; color: var(--primary); }
+  .tab-subtitle { font-size: 0.85rem; color: var(--text-light); margin-top: 2px; }
+
+  /* PREPOSITION exercise */
+  .dialogue-ex-wrap {
+    display: grid;
+    grid-template-columns: 1fr 180px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 600px) { .dialogue-ex-wrap { grid-template-columns: 1fr; } }
+  .answer-bank-aside {
+    background: #F8F9FF;
+    border: 1.5px dashed var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    position: sticky;
+    top: 140px;
+  }
+  .answer-bank-aside h4 { font-size: 0.78rem; font-weight: 800; color: var(--text-light); margin-bottom: 8px; text-align: right; direction: rtl; font-family: 'Heebo', sans-serif; }
+  .answer-bank-aside .chips { gap: 6px; }
+  .answer-bank-aside .chip { font-size: 0.78rem; padding: 4px 10px; }
+
+  /* 's exercise */
+  .apostrophe-text {
+    background: #FFFDE7;
+    border: 1.5px solid #F9A825;
+    border-radius: 12px;
+    padding: 16px 18px;
+    line-height: 2.2;
+    font-size: 0.93rem;
+  }
+  .apostrophe-text .speaker-label { font-weight: 800; }
+  .apostrophe-text .adiel-l { color: var(--adiel); }
+  .apostrophe-text .shira-l { color: var(--shira); }
+
+  .insert-input {
+    display: inline-block;
+    border-bottom: 2px solid #F9A825;
+    min-width: 30px;
+    text-align: center;
+    padding: 0 4px;
+    font-weight: 800;
+    color: #E65100;
+    font-size: 0.9rem;
+    vertical-align: middle;
+    cursor: text;
+  }
+
+  /* Reset tab button */
+  .reset-tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    padding: 6px 14px;
+    background: #FFF3E0;
+    color: #E65100;
+    border: 1.5px solid #FFB74D;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    transition: background 0.2s;
+  }
+  .reset-tab-btn:hover { background: #FFE0B2; }
+
+  /* Accordion for grammar */
+  .accordion {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .accordion-header {
+    background: #EEF0FF;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+  .accordion-header:hover { background: #E3E5FF; }
+  .accordion-body { display: none; padding: 16px 18px; background: white; }
+  .accordion-body.open { display: block; }
+
+  /* WHO DID YOU MEET character exercise */
+  .who-met-text {
+    font-size: 0.93rem;
+    line-height: 2.4;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER with SCORE BAR -->
+<header class="site-header">
+  <div class="logo">🛡️ <span>Bully</span>Busters</div>
+  <div class="score-bar">
+    <span>Score:</span>
+    <div class="score-fill-wrap"><div class="score-fill" id="globalScoreFill" style="width:0%"></div></div>
+    <span class="score-num" id="globalScoreNum">0 / 0</span>
+  </div>
+</header>
+
+<!-- TABS NAV -->
+<nav class="tabs-nav">
+  <button class="tab-btn active" data-tab="tab-warmup" onclick="switchTab('tab-warmup')">🎵 Warm-Up</button>
+  <button class="tab-btn" data-tab="tab-memes" onclick="switchTab('tab-memes')">😄 Memes</button>
+  <button class="tab-btn" data-tab="tab-characters" onclick="switchTab('tab-characters')">👥 Characters</button>
+  <button class="tab-btn" data-tab="tab-grammar" onclick="switchTab('tab-grammar')">📖 Grammar</button>
+  <button class="tab-btn" data-tab="tab-dialogues" onclick="switchTab('tab-dialogues')">💬 Dialogues</button>
+  <button class="tab-btn" data-tab="tab-who" onclick="switchTab('tab-who')">🏅 Who Did You Meet?</button>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 1: WARM-UP
+═══════════════════════════════════════════════════ -->
+<div id="tab-warmup" class="tab-content active">
+  <div class="tab-header">
+    <div>
+      <div class="tab-title">🎵 Warm-Up</div>
+      <div class="tab-subtitle">Before we start — let's think!</div>
+    </div>
+    <button class="reset-tab-btn" onclick="resetTab('tab-warmup')">🔄 Reset Tab | אפס טאב</button>
+  </div>
+
+  <div class="hero-intro">
+    <h2>Welcome to Bully Busters! 🛡️</h2>
+    <p>Our unit is going to talk about <strong>bullying</strong>, what we can do about it, and how we can <strong>stand strong against it.</strong></p>
+  </div>
+
+  <div class="card">
+    <p style="font-size:1rem; line-height:1.8; margin-bottom:14px;">
+      You are about to hear a song by <strong>Taylor Swift</strong> called <em><strong>Mean</strong></em>.<br>
+      The word <strong>"mean"</strong> has many meanings in English.
+    </p>
+    <div class="video-container" style="aspect-ratio:16/9; max-height:360px;">
+      <iframe src="https://www.youtube.com/embed/8AR1dKawCi8" allowfullscreen title="Taylor Swift - Mean"></iframe>
+    </div>
+
+    <div class="pause-think" style="margin-top:20px;">
+      <h4>⏸️ Pause and Think</h4>
+      <p>Before listening to the song, can you guess what the Hebrew word for "mean" is in the song?</p>
+      <div style="font-family:'Heebo',sans-serif; direction:rtl; text-align:right; color:#6A1B9A; font-size:0.88rem; margin-bottom:12px;">לפני שאתם מאזינים, נסו לנחש מה המשמעות העברית של המילה "mean" בשיר.</div>
+      <div class="question-block" style="border:none; padding:0; background:none;">
+        <textarea id="warmup-q1" placeholder="התשובה שלי / My answer..." rows="2" oninput="autoSave('warmup-q1')"></textarea>
+        <div class="btn-row-right" style="margin-top:8px;">
+          <button class="btn btn-primary" onclick="saveOpen('warmup-q1','warmup-q1-fb')">✔ Submit</button>
+        </div>
+        <div class="feedback-msg" id="warmup-q1-fb"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 2: MEMES
+═══════════════════════════════════════════════════ -->
+<div id="tab-memes" class="tab-content">
+  <div class="tab-header">
+    <div>
+      <div class="tab-title">😄 Memes About Bullying</div>
+      <div class="tab-subtitle">Match the correct message to each meme.</div>
+    </div>
+    <button class="reset-tab-btn" onclick="resetTab('tab-memes')">🔄 Reset Tab | אפס טאב</button>
+  </div>
+
+  <div class="card">
+    <div class="instruction-block">
+      <div class="en">Look at the three memes below. Match the correct message to each meme.</div>
+      <div class="he">הסתכלו על שלושת הממים. התאימו את ההודעה הנכונה לכל מם.</div>
+    </div>
+
+    <div class="meme-grid">
+      <!-- Meme 1 -->
+      <div class="meme-card" id="meme-card-1">
+        <div class="meme-text">EVER NOTICE HOW BULLIES<br>WON'T LET ANYONE<br>ELSE HAVE AN OPINION?</div>
+        <div class="meme-dropdown-row">
+          <select class="meme-sel" id="meme-sel-1" onchange="checkMeme()">
+            <option value="">-- Choose a message --</option>
+            <option value="A">A. Bullies control what others think</option>
+            <option value="B">B. Bullying can move online</option>
+            <option value="C">C. A true friend stands up for you</option>
+          </select>
+          <div class="feedback-msg" id="meme-fb-1"></div>
+        </div>
+      </div>
+      <!-- Meme 2 -->
+      <div class="meme-card" id="meme-card-2">
+        <div class="meme-text" style="background:#1a3a5c;">WHAT IF WE TAKE BULLYING<br>AND MOVE IT ONLINE? 😱</div>
+        <div class="meme-dropdown-row">
+          <select class="meme-sel" id="meme-sel-2" onchange="checkMeme()">
+            <option value="">-- Choose a message --</option>
+            <option value="A">A. Bullies control what others think</option>
+            <option value="B">B. Bullying can move online</option>
+            <option value="C">C. A true friend stands up for you</option>
+          </select>
+          <div class="feedback-msg" id="meme-fb-2"></div>
+        </div>
+      </div>
+      <!-- Meme 3 -->
+      <div class="meme-card" id="meme-card-3">
+        <div class="meme-text" style="background:#1a4a2e;">ME, WHEN I SEE<br>SOMEONE BULLY MY FRIEND 👊</div>
+        <div class="meme-dropdown-row">
+          <select class="meme-sel" id="meme-sel-3" onchange="checkMeme()">
+            <option value="">-- Choose a message --</option>
+            <option value="A">A. Bullies control what others think</option>
+            <option value="B">B. Bullying can move online</option>
+            <option value="C">C. A true friend stands up for you</option>
+          </select>
+          <div class="feedback-msg" id="meme-fb-3"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="submitMemes()">✔ Check Answers | בדוק תשובות</button>
+    </div>
+    <div class="feedback-msg" id="meme-overall-fb" style="margin-top:12px;"></div>
+  </div>
+
+  <!-- MEME CREATOR -->
+  <div class="card">
+    <div class="section-header">
+      <span class="icon">🎨</span>
+      <div>
+        <h2>Create a <span>Meme!</span></h2>
+      </div>
+    </div>
+    <div class="instruction-block">
+      <div class="en">Create a meme that shows what <strong>you</strong> think about bullying.</div>
+      <div class="he">צרו מם שמביע את דעתכם על בריונות.</div>
+    </div>
+    <div class="meme-creator-wrap">
+      <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:flex-start;">
+        <div>
+          <canvas id="memeCanvas" width="400" height="300" style="border-radius:10px; border:2px solid var(--border); background:#222;"></canvas>
+          <div class="meme-btn-row">
+            <button class="btn btn-primary" onclick="drawMeme()">🎨 Update Meme</button>
+            <button class="btn btn-success" onclick="downloadMeme()">⬇ Download</button>
+          </div>
+        </div>
+        <div style="flex:1; min-width:200px;">
+          <div class="meme-controls" style="grid-template-columns:1fr;">
+            <div>
+              <label>Upload image (optional):</label>
+              <input type="file" accept="image/*" id="memeImgInput" onchange="loadMemeImg(this)">
+            </div>
+            <div>
+              <label>Background color:</label>
+              <input type="color" id="memeBg" value="#222222" onchange="drawMeme()" style="width:100%;height:38px;border-radius:8px;border:1.5px solid var(--border);cursor:pointer;">
+            </div>
+            <div>
+              <label>Top text:</label>
+              <input type="text" id="memeTop" placeholder="Top text..." oninput="drawMeme()">
+            </div>
+            <div>
+              <label>Bottom text:</label>
+              <input type="text" id="memeBottom" placeholder="Bottom text..." oninput="drawMeme()">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 3: CHARACTERS
+═══════════════════════════════════════════════════ -->
+<div id="tab-characters" class="tab-content">
+  <div class="tab-header">
+    <div>
+      <div class="tab-title">👥 Meet the Characters</div>
+      <div class="tab-subtitle">Who are the people in our story?</div>
+    </div>
+    <button class="reset-tab-btn" onclick="resetTab('tab-characters')">🔄 Reset Tab | אפס טאב</button>
+  </div>
+
+  <div class="card">
+    <p style="font-size:1rem; line-height:1.9; margin-bottom:18px;">
+      Meet <strong>Adiel</strong> and <strong>Shira</strong>. They are siblings.<br>
+      <strong>Adiel</strong> is in 8th grade and <strong>Shira</strong>, his older sister, is in 11th grade. They go to the same school.<br>
+      Adiel and his older sister Shira are talking about their school day.
+    </p>
+
+    <div class="char-grid">
+      <div class="char-card char-adiel">
+        <span class="char-emoji">👦</span>
+        <div class="char-name">Adiel</div>
+        <div>8th grade · younger brother</div>
+      </div>
+      <div class="char-card char-shira">
+        <span class="char-emoji">👧</span>
+        <div class="char-name">Shira</div>
+        <div>11th grade · older sister</div>
+      </div>
+      <div class="char-card char-uri">
+        <span class="char-emoji">😤</span>
+        <div class="char-name">Uri</div>
+        <div>Adiel's classmate · bully</div>
+      </div>
+      <div class="char-card char-elina">
+        <span class="char-emoji">💁</span>
+        <div class="char-name">Elina</div>
+        <div>Shira's classmate · bully</div>
+      </div>
+    </div>
+
+    <p style="font-weight:700; font-size:1rem; margin: 18px 0 10px;">🎬 Watch the video and answer the questions below:</p>
+    <div class="video-container" style="max-height:340px;">
+      <iframe src="https://drive.google.com/file/d/1JXZohlHjcQspZWrpI7OlLd8vd0qYBUiW/preview" allowfullscreen title="Adiel and Shira Video"></iframe>
+    </div>
+
+    <!-- The original dialogue text -->
+    <div class="dialogue-bubble" style="margin-top:18px;">
+      <span class="speaker-adiel">Adiel:</span> Uri was really rude to me in front of the whole class. Everyone laughed and I felt stupid.<br>
+      <span class="speaker-shira">Shira:</span> That's not nice. You'd <span class="bold-term">better</span> talk to him about it. You want him to be your friend, right?<br>
+      <span class="speaker-adiel">Adiel:</span> No, I don't want to talk to him. He's not a real friend. I'd <span class="bold-term">rather</span> have an imaginary friend than a fake friend like him.
+    </div>
+
+    <!-- 3 questions -->
+    <div class="question-block" style="margin-top:18px;">
+      <div class="q-text">a. What happened? How did Adiel feel?</div>
+      <div class="q-text-he">מה קרה? איך הרגיש עדיאל?</div>
+      <textarea id="char-q-a" placeholder="My answer..." rows="2" oninput="autoSave('char-q-a')"></textarea>
+      <div class="btn-row-right"><button class="btn btn-primary" onclick="saveOpen('char-q-a','char-fb-a')">✔ Submit</button></div>
+      <div class="feedback-msg" id="char-fb-a"></div>
+    </div>
+
+    <div class="question-block">
+      <div class="q-text">b. What does Shira think Adiel should do?</div>
+      <div class="q-text-he">מה שירה חושבת שעדיאל צריך לעשות?</div>
+      <textarea id="char-q-b" placeholder="My answer..." rows="2" oninput="autoSave('char-q-b')"></textarea>
+      <div class="btn-row-right"><button class="btn btn-primary" onclick="saveOpen('char-q-b','char-fb-b')">✔ Submit</button></div>
+      <div class="feedback-msg" id="char-fb-b"></div>
+    </div>
+
+    <div class="question-block">
+      <div class="q-text">c. What does Adiel want to do? Why?</div>
+      <div class="q-text-he">מה עדיאל רוצה לעשות? למה?</div>
+      <textarea id="char-q-c" placeholder="My answer..." rows="2" oninput="autoSave('char-q-c')"></textarea>
+      <div class="btn-row-right"><button class="btn btn-primary" onclick="saveOpen('char-q-c','char-fb-c')">✔ Submit</button></div>
+      <div class="feedback-msg" id="char-fb-c"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 4: VIDEO (hidden — merged into Characters)
+     We'll skip this as a separate tab.
+     TAB 4: GRAMMAR
+═══════════════════════════════════════════════════ -->
+<div id="tab-grammar" class="tab-content">
+  <div class="tab-header">
+    <div>
+      <div class="tab-title">📖 Grammar: I'd Rather / You'd Better</div>
+      <div class="tab-subtitle">Learn the rules, then practise!</div>
+    </div>
+    <button class="reset-tab-btn" onclick="resetTab('tab-grammar')">🔄 Reset Tab | אפס טאב</button>
+  </div>
+
+  <div class="grammar-box">
+    <h3>📚 Grammar Rules | כללי דקדוק</h3>
+    <p>We use <strong>'d better</strong> to give advice. It's the same as saying "I think it's a good idea to do that".</p>
+    <div class="formula">Subject + 'd (had) + better + base form of the verb (V1)</div>
+    <div class="example">• You'd <strong style="color:#C62828;">better</strong> talk to him about it.</div>
+    <br>
+    <p>We use <strong>'d rather</strong> to say what we want to do instead of an earlier idea. It's the same as saying "I prefer doing that". We don't always say the earlier idea if it's already clear.</p>
+    <div class="formula">Subject + 'd (would) + rather + base form of the verb (V1)</div>
+    <div class="example">• I'd <strong style="color:#C62828;">rather</strong> have an imaginary friend (than a fake friend).</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 5: DIALOGUES
+═══════════════════════════════════════════════════ -->
+<div id="tab-dialogues" class="tab-content">
+  <div class="tab-header">
+    <div>
+      <div class="tab-title">💬 Dialogue Practice</div>
+      <div class="tab-subtitle">Complete the dialogues with <em>rather</em> or <em>better</em>.</div>
+    </div>
+    <button class="reset-tab-btn" onclick="resetTab('tab-dialogues')">🔄 Reset Tab | אפס טאב</button>
+  </div>
+
+  <!-- DIALOGUE 1 -->
+  <div class="card">
+    <div class="section-header">
+      <span class="icon">💬</span>
+      <h2>Dialogue <span>1</span></h2>
+    </div>
+    <div class="instruction-block">
+      <div class="en">Complete the short dialogue with <strong>rather</strong> or <strong>better</strong>.</div>
+      <div class="he">השלימו את הדיאלוג עם rather או better.</div>
+    </div>
+    <div class="dialogue-bubble">
+      <span class="speaker-adiel">Adiel:</span> Every time I see Uri in the hallway, he pushes me!<br>
+      <span class="speaker-shira">Shira:</span> You'd 
+        <select class="inline-select" id="d1-s1" data-answer="better" onchange="checkInline(this)">
+          <option value="">▾</option>
+          <option value="rather">rather</option>
+          <option value="better">better</option>
+        </select>
+       talk to him about it — that's not OK.<br>
+      <span class="speaker-adiel">Adiel:</span> I don't know — I'd 
+        <select class="inline-select" id="d1-s2" data-answer="rather" onchange="checkInline(this)">
+          <option value="">▾</option>
+          <option value="rather">rather</option>
+          <option value="better">better</option>
+        </select>
+       not talk to him, actually. He's really rude!<br>
+      <span class="speaker-shira">Shira:</span> Hmmm, OK, if that's what you want.
+    </div>
+    <div class="btn-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="checkDialogue('d1', ['d1-s1','d1-s2'], 'd1-fb')">✔ Check | בדוק</button>
+    </div>
+    <div class="feedback-msg" id="d1-fb"></div>
+  </div>
+
+  <!-- 's EXERCISE after Dialogue 1 -->
+  <div class="card">
+    <div class="instruction-block">
+      <div class="en">Look at the same dialogue with <strong>'s</strong> (the verb <em>to be</em>) missing in two places. Can you put it back where it belongs?</div>
+      <div class="he">הסתכלו על אותו דיאלוג שבו חסרות שתי פעמים 's. הכניסו אותם במקום הנכון.</div>
+    </div>
+    <div class="apostrophe-text">
+      <span class="adiel-l speaker-label">Adiel:</span> Every time I see Uri in the hallway, he pushes me!<br>
+      <span class="shira-l speaker-label">Shira:</span> You'd better talk to him about it — that<span id="apos-1" class="insert-input" onclick="insertApos(1)" title="Click to place 's here">___</span>not OK.<br>
+      <span class="adiel-l speaker-label">Adiel:</span> I don't know — I'd rather not talk to him, actually. He<span id="apos-2" class="insert-input" onclick="insertApos(2)" title="Click to place 's here">___</span>really rude!<br>
+      <span class="shira-l speaker-label">Shira:</span> Hmmm, if that<span id="apos-3" class="insert-input" onclick="insertApos(3)" title="Click to place 's here">___</span>what you want.
+    </div>
+    <p style="font-size:0.8rem; color:var(--text-light); margin-top:10px;">💡 Click on the blanks to place <strong>'s</strong>. Two of the three positions are correct. Click again to remove.</p>
+    <div class="btn-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="checkApos()">✔ Check | בדוק</button>
+    </div>
+    <div class="feedback-msg" id="apos-fb"></div>
+  </div>
+
+  <!-- DIALOGUE 2 -->
+  <div class="card">
+    <div class="section-header">
+      <span class="icon">🎁</span>
+      <h2>Dialogue <span>2</span></h2>
+    </div>
+    <div class="instruction-block">
+      <div class="en">Complete the short dialogue with <strong>rather</strong> or <strong>better</strong>.</div>
+      <div class="he">השלימו את הדיאלוג עם rather או better.</div>
+    </div>
+    <div class="dialogue-bubble">
+      <span class="speaker-adiel">Adiel:</span> What's your present for Elina? You know, for her birthday party on Saturday night.<br>
+      <span class="speaker-shira">Shira:</span> Party? Present? She didn't invite me.<br>
+      <span class="speaker-adiel">Adiel:</span> Oh. I heard everyone else is going — you'd 
+        <select class="inline-select" id="d2-s1" data-answer="better" onchange="checkInline(this)">
+          <option value="">▾</option>
+          <option value="rather">rather</option>
+          <option value="better">better</option>
+        </select>
+       ask her for an invitation. Maybe she forgot.<br>
+      <span class="speaker-shira">Shira:</span> No, that's OK. I'd 
+        <select class="inline-select" id="d2-s2" data-answer="rather" onchange="checkInline(this)">
+          <option value="">▾</option>
+          <option value="rather">rather</option>
+          <option value="better">better</option>
+        </select>
+       wait and see. Maybe she doesn't want me at her party.
+    </div>
+    <div class="btn-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="checkDialogue('d2', ['d2-s1','d2-s2'], 'd2-fb')">✔ Check | בדוק</button>
+    </div>
+    <div class="feedback-msg" id="d2-fb"></div>
+  </div>
+
+  <!-- PREPOSITIONS after Dialogue 2 -->
+  <div class="card">
+    <div class="instruction-block">
+      <div class="en">Were you paying attention to the <strong>prepositions</strong>? Look at the same dialogue with prepositions missing. Select the correct preposition. <em>You won't need all of them.</em></div>
+      <div class="he">האם שמתם לב למילות היחס? הסתכלו על הדיאלוג עם מילות יחס חסרות. בחרו את הנכונה. לא תצטרכו את כולן.</div>
+    </div>
+
+    <div class="remember-box">
+      <h4>📚 Remember:</h4>
+      <ul>
+        <li>we buy/get a present <span class="highlight">for</span> someone</li>
+        <li>we ask somebody <span class="highlight">for</span> something (e.g. advice / money / opinion)</li>
+        <li>we use "on" with days of the week: <span class="highlight">on</span> Saturday</li>
+      </ul>
+      <div class="warning">Pay attention to prepositions — they're small words but they are important!</div>
+    </div>
+
+    <div class="dialogue-ex-wrap">
+      <div class="apostrophe-text" style="background:#FFF8E1;">
+        <span class="adiel-l speaker-label">Adiel:</span> What's your present 
+          <select class="inline-select" id="prep-d2-1" data-answer="for" onchange="checkInline(this)" style="min-width:65px;">
+            <option value="">▾</option>
+            <option>for</option><option>to</option><option>at</option>
+          </select>
+         Elina? You know, 
+          <select class="inline-select" id="prep-d2-2" data-answer="for" onchange="checkInline(this)" style="min-width:65px;">
+            <option value="">▾</option>
+            <option>in</option><option>for</option><option>at</option>
+          </select>
+         her birthday party 
+          <select class="inline-select" id="prep-d2-3" data-answer="on" onchange="checkInline(this)" style="min-width:65px;">
+            <option value="">▾</option>
+            <option>in</option><option>on</option><option>at</option>
+          </select>
+         Saturday night.<br><br>
+        <span class="shira-l speaker-label">Shira:</span> Party? Present? She didn't invite me.<br><br>
+        <span class="adiel-l speaker-label">Adiel:</span> Oh. I heard everyone else is going — you'd better ask her 
+          <select class="inline-select" id="prep-d2-4" data-answer="for" onchange="checkInline(this)" style="min-width:65px;">
+            <option value="">▾</option>
+            <option>for</option><option>to</option><option>about</option>
+          </select>
+         an invitation. Maybe she forgot.<br><br>
+        <span class="shira-l speaker-label">Shira:</span> No, that's OK. I'd rather wait and see. Maybe she doesn't want me 
+          <select class="inline-select" id="prep-d2-5" data-answer="at" onchange="checkInline(this)" style="min-width:65px;">
+            <option value="">▾</option>
+            <option>in</option><option>on</option><option>at</option>
+          </select>
+         her party.
+      </div>
+      <div class="answer-bank-aside">
+        <h4>בנק תשובות</h4>
+        <div class="chips">
+          <span class="chip">in</span><span class="chip">at</span><span class="chip">on</span>
+          <span class="chip">with</span><span class="chip">about</span><span class="chip">to</span>
+          <span class="chip">for</span><span class="chip">at</span><span class="chip">to</span>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="checkDialogue('prep2', ['prep-d2-1','prep-d2-2','prep-d2-3','prep-d2-4','prep-d2-5'], 'prep-d2-fb')">✔ Check | בדוק</button>
+    </div>
+    <div class="feedback-msg" id="prep-d2-fb"></div>
+  </div>
+
+  <!-- DIALOGUE 3 -->
+  <div class="card">
+    <div class="section-header">
+      <span class="icon">⚽</span>
+      <h2>Dialogue <span>3</span></h2>
+    </div>
+    <div class="instruction-block">
+      <div class="en">Complete the short dialogue with <strong>rather</strong> or <strong>better</strong>.</div>
+      <div class="he">השלימו את הדיאלוג עם rather או better.</div>
+    </div>
+    <div class="dialogue-bubble">
+      <span class="speaker-adiel">Adiel:</span> I don't want to go and play football after school.<br>
+      <span class="speaker-shira">Shira:</span> Why not? Everyone's going.<br>
+      <span class="speaker-adiel">Adiel:</span> I'd 
+        <select class="inline-select" id="d3-s1" data-answer="rather" onchange="checkInline(this)">
+          <option value="">▾</option>
+          <option value="rather">rather</option>
+          <option value="better">better</option>
+        </select>
+       not play with Uri.<br>
+      <span class="speaker-shira">Shira:</span> You'd 
+        <select class="inline-select" id="d3-s2" data-answer="better" onchange="checkInline(this)">
+          <option value="">▾</option>
+          <option value="rather">rather</option>
+          <option value="better">better</option>
+        </select>
+       try to stand up to him. You love football!
+    </div>
+    <div class="btn-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="checkDialogue('d3', ['d3-s1','d3-s2'], 'd3-fb')">✔ Check | בדוק</button>
+    </div>
+    <div class="feedback-msg" id="d3-fb"></div>
+  </div>
+
+  <!-- DIALOGUE 4 -->
+  <div class="card">
+    <div class="section-header">
+      <span class="icon">🍽️</span>
+      <h2>Dialogue <span>4</span></h2>
+    </div>
+    <div class="instruction-block">
+      <div class="en">Complete the short dialogue with <strong>rather</strong> or <strong>better</strong>.</div>
+      <div class="he">השלימו את הדיאלוג עם rather או better.</div>
+    </div>
+    <div class="dialogue-bubble">
+      <span class="speaker-adiel">Adiel:</span> What's up?<br>
+      <span class="speaker-shira">Shira:</span> Elina won't let me sit at the table at lunchtime. She's really mean to me.<br>
+      <span class="speaker-adiel">Adiel:</span> She can't do that. You'd 
+        <select class="inline-select" id="d4-s1" data-answer="better" onchange="checkInline(this)">
+          <option value="">▾</option>
+          <option value="rather">rather</option>
+          <option value="better">better</option>
+        </select>
+       talk to a teacher about it.<br>
+      <span class="speaker-shira">Shira:</span> Maybe... I'd 
+        <select class="inline-select" id="d4-s2" data-answer="rather" onchange="checkInline(this)">
+          <option value="">▾</option>
+          <option value="rather">rather</option>
+          <option value="better">better</option>
+        </select>
+       deal with the problem myself.
+    </div>
+    <div class="btn-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="checkDialogue('d4', ['d4-s1','d4-s2'], 'd4-fb')">✔ Check | בדוק</button>
+    </div>
+    <div class="feedback-msg" id="d4-fb"></div>
+  </div>
+
+  <!-- PREPOSITIONS Dialogue 4 -->
+  <div class="card">
+    <div class="instruction-block">
+      <div class="en">Look at the dialogue with prepositions (in, for, on etc.) missing. Complete the gaps with the right preposition. <em>You won't need all the prepositions.</em></div>
+      <div class="he">הסתכלו על הדיאלוג עם מילות יחס חסרות. מלאו את הפערים. לא תצטרכו את כולן.</div>
+    </div>
+    <div class="dialogue-ex-wrap">
+      <div class="apostrophe-text" style="background:#FFF8E1;">
+        <span class="shira-l speaker-label">Shira:</span> Elina won't let me sit 
+          <select class="inline-select" id="prep-d4-1" data-answer="at" onchange="checkInline(this)" style="min-width:65px;">
+            <option value="">▾</option>
+            <option>in</option><option>at</option><option>on</option>
+          </select>
+         the table 
+          <select class="inline-select" id="prep-d4-2" data-answer="at" onchange="checkInline(this)" style="min-width:65px;">
+            <option value="">▾</option>
+            <option>at</option><option>in</option><option>on</option>
+          </select>
+         lunchtime. She's really mean 
+          <select class="inline-select" id="prep-d4-3" data-answer="to" onchange="checkInline(this)" style="min-width:65px;">
+            <option value="">▾</option>
+            <option>to</option><option>with</option><option>at</option>
+          </select>
+         me.<br><br>
+        <span class="adiel-l speaker-label">Adiel:</span> She can't do that. You'd better talk 
+          <select class="inline-select" id="prep-d4-4" data-answer="to" onchange="checkInline(this)" style="min-width:65px;">
+            <option value="">▾</option>
+            <option>to</option><option>with</option><option>about</option>
+          </select>
+         a teacher 
+          <select class="inline-select" id="prep-d4-5" data-answer="about" onchange="checkInline(this)" style="min-width:65px;">
+            <option value="">▾</option>
+            <option>about</option><option>for</option><option>on</option>
+          </select>
+         it.<br><br>
+        <span class="shira-l speaker-label">Shira:</span> Maybe... I'd rather deal 
+          <select class="inline-select" id="prep-d4-6" data-answer="with" onchange="checkInline(this)" style="min-width:65px;">
+            <option value="">▾</option>
+            <option>with</option><option>to</option><option>for</option>
+          </select>
+         the problem myself, actually.
+      </div>
+      <div class="answer-bank-aside">
+        <h4>בנק תשובות</h4>
+        <div class="chips">
+          <span class="chip">in</span><span class="chip">at</span><span class="chip">on</span>
+          <span class="chip">with</span><span class="chip">about</span><span class="chip">to</span>
+          <span class="chip">at</span><span class="chip">to</span>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="checkDialogue('prep4', ['prep-d4-1','prep-d4-2','prep-d4-3','prep-d4-4','prep-d4-5','prep-d4-6'], 'prep-d4-fb')">✔ Check | בדוק</button>
+    </div>
+    <div class="feedback-msg" id="prep-d4-fb"></div>
+  </div>
+
+  <!-- DIALOGUE 5 (URI & ADIEL football) -->
+  <div class="card">
+    <div class="section-header">
+      <span class="icon">🏃</span>
+      <h2>Dialogue <span>5</span> — Uri &amp; Adiel</h2>
+    </div>
+    <div class="instruction-block">
+      <div class="en">Complete the short dialogue with <strong>rather</strong> or <strong>better</strong>.</div>
+      <div class="he">השלימו את הדיאלוג עם rather או better.</div>
+    </div>
+    <div class="dialogue-bubble">
+      <span class="speaker-uri">Uri:</span> Hey! Are you coming to play football after school today?<br>
+      <span class="speaker-adiel">Adiel:</span> No, I don't think so. I'd 
+        <select class="inline-select" id="d5-s1" data-answer="rather" onchange="checkInline(this)">
+          <option value="">▾</option>
+          <option value="rather">rather</option>
+          <option value="better">better</option>
+        </select>
+       do my math homework. It's really difficult for me.<br>
+      <span class="speaker-uri">Uri:</span> Loser! You could play football first and then do the homework.<br>
+      <span class="speaker-adiel">Adiel:</span> No, I'd 
+        <select class="inline-select" id="d5-s2" data-answer="rather" onchange="checkInline(this)">
+          <option value="">▾</option>
+          <option value="rather">rather</option>
+          <option value="better">better</option>
+        </select>
+       finish the math homework first. It might take me a long time and I might need to ask for help.<br>
+      <span class="speaker-uri">Uri:</span> You're such a nerd!
+    </div>
+    <div class="btn-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="checkDialogue('d5', ['d5-s1','d5-s2'], 'd5-fb')">✔ Check | בדוק</button>
+    </div>
+    <div class="feedback-msg" id="d5-fb"></div>
+  </div>
+
+  <!-- VERB BANK exercise (Dialogue 5) -->
+  <div class="card">
+    <div class="instruction-block">
+      <div class="en">Look at the same dialogue with some <strong>verbs</strong> missing. Complete the gaps with the correct form. <em>There are more verbs than you need.</em></div>
+      <div class="he">הסתכלו על הדיאלוג עם פעלים חסרים. מלאו את הפערים בצורה הנכונה. יש יותר פעלים ממה שצריך.</div>
+    </div>
+    <div class="dialogue-ex-wrap">
+      <div class="apostrophe-text" style="background:#FFF8E1;">
+        <span class="speaker-uri" style="font-weight:800; color:var(--uri);">Uri:</span> Hey! Are you 
+          <select class="inline-select" id="verb-1" data-answer="coming" onchange="checkInline(this)" style="min-width:95px;">
+            <option value="">▾</option>
+            <option>come</option><option>coming</option><option>playing</option>
+          </select>
+         to play football after school today?<br><br>
+        <span class="speaker-adiel">Adiel:</span> No, I 
+          <select class="inline-select" id="verb-2" data-answer="don't think" onchange="checkInline(this)" style="min-width:105px;">
+            <option value="">▾</option>
+            <option>don't think</option><option>doesn't think</option><option>do</option>
+          </select>
+         so. I'd better 
+          <select class="inline-select" id="verb-3" data-answer="do" onchange="checkInline(this)" style="min-width:65px;">
+            <option value="">▾</option>
+            <option>do</option><option>doing</option><option>does</option>
+          </select>
+         my Math homework — it 
+          <select class="inline-select" id="verb-4" data-answer="'s" onchange="checkInline(this)" style="min-width:55px;">
+            <option value="">▾</option>
+            <option>'s</option><option>takes</option><option>taking</option>
+          </select>
+         really difficult for me.<br><br>
+        <span class="speaker-uri" style="font-weight:800; color:var(--uri);">Uri:</span> Loser! You could 
+          <select class="inline-select" id="verb-5" data-answer="play" onchange="checkInline(this)" style="min-width:75px;">
+            <option value="">▾</option>
+            <option>play</option><option>playing</option><option>plays</option>
+          </select>
+         football first and then do the homework.<br><br>
+        <span class="speaker-adiel">Adiel:</span> No, I'd rather finish the Math homework first. It might 
+          <select class="inline-select" id="verb-6" data-answer="take" onchange="checkInline(this)" style="min-width:75px;">
+            <option value="">▾</option>
+            <option>take</option><option>taking</option><option>takes</option>
+          </select>
+         me a long time and I might need to ask for help.<br><br>
+        <span class="speaker-uri" style="font-weight:800; color:var(--uri);">Uri:</span> You're such a nerd!
+      </div>
+      <div class="answer-bank-aside">
+        <h4>בנק תשובות</h4>
+        <div class="chips">
+          <span class="chip">play</span><span class="chip">come</span>
+          <span class="chip">playing</span><span class="chip">do</span>
+          <span class="chip">don't think</span><span class="chip">taking</span>
+          <span class="chip">coming</span><span class="chip">take</span>
+          <span class="chip">doesn't think</span><span class="chip">takes</span>
+          <span class="chip">'s</span><span class="chip">doing</span>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="checkDialogue('verb5', ['verb-1','verb-2','verb-3','verb-4','verb-5','verb-6'], 'verb5-fb')">✔ Check | בדוק</button>
+    </div>
+    <div class="feedback-msg" id="verb5-fb"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 6: WHO DID YOU MEET?
+═══════════════════════════════════════════════════ -->
+<div id="tab-who" class="tab-content">
+  <div class="tab-header">
+    <div>
+      <div class="tab-title">🏅 Who Did You Meet?</div>
+      <div class="tab-subtitle">Characters: Adiel, Shira, Uri, Elina</div>
+    </div>
+    <button class="reset-tab-btn" onclick="resetTab('tab-who')">🔄 Reset Tab | אפס טאב</button>
+  </div>
+
+  <div class="card">
+    <div class="instruction-block">
+      <div class="en">1. Read the description of one of the characters and <strong>choose the correct word</strong> according to what you know from the cartoon.</div>
+      <div class="he">קראו את התיאור של אחת הדמויות ובחרו את המילה הנכונה לפי מה שלמדתם.</div>
+    </div>
+
+    <div class="who-met-text" style="font-size:0.93rem; line-height:2.6;">
+      Elina is in the 
+        <select class="inline-select" id="who-1" data-answer="11th" onchange="checkInline(this)" style="min-width:70px;">
+          <option value="">▾</option>
+          <option>8th</option><option>11th</option>
+        </select>
+       grade. She goes to the same school as Shira. They are in the same class. They 
+        <select class="inline-select" id="who-2" data-answer="aren't" onchange="checkInline(this)" style="min-width:85px;">
+          <option value="">▾</option>
+          <option>are</option><option>aren't</option>
+        </select>
+       friends.<br><br>
+      She's 
+        <select class="inline-select" id="who-3" data-answer="tall" onchange="checkInline(this)" style="min-width:75px;">
+          <option value="">▾</option>
+          <option>short</option><option>tall</option>
+        </select>
+      . She has 
+        <select class="inline-select" id="who-4" data-answer="dark brown" onchange="checkInline(this)" style="min-width:110px;">
+          <option value="">▾</option>
+          <option>blond</option><option>dark brown</option><option>black</option>
+        </select>
+       hair and 
+        <select class="inline-select" id="who-5" data-answer="blue" onchange="checkInline(this)" style="min-width:75px;">
+          <option value="">▾</option>
+          <option>blue</option><option>brown</option><option>green</option>
+        </select>
+       eyes. She wears nice clothes. She bullies Shira and makes nasty comments about her.
+    </div>
+
+    <div class="btn-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="checkDialogue('who', ['who-1','who-2','who-3','who-4','who-5'], 'who-fb')">✔ Check | בדוק</button>
+    </div>
+    <div class="feedback-msg" id="who-fb"></div>
+  </div>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// ─── STORAGE KEY ───────────────────────────────────────
+const SK = 'bullyBusters_unit1_v1';
+
+// ─── SCORE TRACKING ───────────────────────────────────
+// Each exerciseId → { correct: N, total: N, attempts: N }
+let scoreData = {};
+
+function updateGlobalScore() {
+  let totalCorrect = 0, totalItems = 0;
+  Object.values(scoreData).forEach(d => {
+    totalCorrect += d.correct;
+    totalItems += d.total;
+  });
+  const pct = totalItems > 0 ? Math.round((totalCorrect / totalItems) * 100) : 0;
+  document.getElementById('globalScoreFill').style.width = pct + '%';
+  document.getElementById('globalScoreNum').textContent = totalCorrect + ' / ' + totalItems;
+}
+
+// ─── TABS ───────────────────────────────────────────────
+function switchTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const tabEl = document.getElementById(id);
+  if(tabEl) tabEl.classList.add('active');
+  const btn = document.querySelector('.tab-btn[data-tab="' + id + '"]');
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ─── STORAGE ───────────────────────────────────────────
+function saveState() {
+  const state = {};
+  document.querySelectorAll('textarea[id], select[id]').forEach(el => {
+    if(el.id) state[el.id] = el.value;
+  });
+  // apostrophes
+  [1,2,3].forEach(i => {
+    const el = document.getElementById('apos-' + i);
+    if(el) state['apos_clicked_' + i] = el.classList.contains('filled') || el.textContent.includes("'s");
+  });
+  state['_scoreData'] = scoreData;
+  state['_feedbacks'] = {};
+  document.querySelectorAll('.feedback-msg[id]').forEach(el => {
+    state['_feedbacks'][el.id] = { text: el.textContent, cls: el.className };
+  });
+  localStorage.setItem(SK, JSON.stringify(state));
+}
+
+function loadState() {
+  const raw = localStorage.getItem(SK);
+  if(!raw) return;
+  try {
+    const state = JSON.parse(raw);
+    if(state._scoreData) scoreData = state._scoreData;
+    Object.entries(state).forEach(([k, v]) => {
+      if(k.startsWith('_')) return;
+      if(k.startsWith('apos_clicked_')) {
+        const i = k.replace('apos_clicked_', '');
+        if(v) {
+          const el = document.getElementById('apos-' + i);
+          if(el) { el.textContent = "'s"; el.classList.add('filled'); }
+        }
+        return;
+      }
+      const el = document.getElementById(k);
+      if(!el) return;
+      el.value = v;
+      if(el.tagName === 'SELECT' && v) {
+        el.dispatchEvent(new Event('change', {bubbles:false}));
+        checkInlineSilent(el);
+      }
+    });
+    if(state._feedbacks) {
+      Object.entries(state._feedbacks).forEach(([id, {text, cls}]) => {
+        const el = document.getElementById(id);
+        if(el && text) { el.textContent = text; el.className = cls; }
+      });
+    }
+    updateGlobalScore();
+  } catch(e) {}
+}
+
+function autoSave(id) { saveState(); }
+
+// ─── OPEN QUESTIONS ───────────────────────────────────
+function saveOpen(id, fbId) {
+  const val = document.getElementById(id)?.value?.trim();
+  const fb = document.getElementById(fbId);
+  if(!val) { fb.textContent = '⚠️ Please write something first! | כתבו תשובה תחילה'; fb.className='feedback-msg incorrect'; return; }
+  fb.textContent = '✅ Saved! Good thinking! | נשמר! חשבת יפה.';
+  fb.className = 'feedback-msg saved';
+  saveState();
+}
+
+// ─── INLINE SELECT CHECK (with colour) ────────────────
+function checkInline(el) {
+  const answer = el.getAttribute('data-answer')?.toLowerCase().trim();
+  const val = el.value?.toLowerCase().trim();
+  if(!val) { el.className = 'inline-select'; return; }
+  if(val === answer) el.className = 'inline-select correct';
+  else el.className = 'inline-select incorrect';
+  saveState();
+}
+
+function checkInlineSilent(el) {
+  const answer = el.getAttribute('data-answer')?.toLowerCase().trim();
+  const val = el.value?.toLowerCase().trim();
+  if(!val) return;
+  if(val === answer) el.className = 'inline-select correct';
+  else el.className = 'inline-select incorrect';
+}
+
+// ─── CHECK DIALOGUE (group of selects) ────────────────
+const dialogueAttempts = {};
+function checkDialogue(groupId, ids, fbId) {
+  if(!dialogueAttempts[groupId]) dialogueAttempts[groupId] = 0;
+  dialogueAttempts[groupId]++;
+
+  let correct = 0, total = ids.length;
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    const answer = el.getAttribute('data-answer')?.toLowerCase().trim();
+    const val = el.value?.toLowerCase().trim();
+    if(val === answer) { el.className = 'inline-select correct'; correct++; }
+    else { el.className = 'inline-select incorrect'; }
+  });
+
+  scoreData[groupId] = { correct, total, attempts: dialogueAttempts[groupId] };
+  updateGlobalScore();
+
+  const fb = document.getElementById(fbId);
+  if(correct === total) {
+    fb.textContent = '🎉 Perfect! ' + correct + '/' + total + ' correct! | מעולה!';
+    fb.className = 'feedback-msg correct';
+    if(dialogueAttempts[groupId] >= 2) ids.forEach(id => { const el=document.getElementById(id); if(el) el.disabled=true; });
+  } else {
+    let msg = '❌ ' + correct + '/' + total + ' correct. ';
+    if(dialogueAttempts[groupId] >= 2) {
+      msg += 'Showing correct answers. | מציג תשובות נכונות.';
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if(el) {
+          el.value = el.getAttribute('data-answer');
+          el.className = 'inline-select correct';
+          el.disabled = true;
+        }
+      });
+    } else {
+      msg += 'Try again! | נסו שוב!';
+    }
+    fb.textContent = msg;
+    fb.className = 'feedback-msg incorrect';
+  }
+  saveState();
+}
+
+// ─── MEMES ─────────────────────────────────────────────
+const memeAnswers = { 1: 'A', 2: 'B', 3: 'C' };
+const memeAttempts = { memes: 0 };
+function checkMeme() { /* live feedback per dropdown */ }
+
+function submitMemes() {
+  memeAttempts.memes = (memeAttempts.memes || 0) + 1;
+  let correct = 0;
+  [1,2,3].forEach(i => {
+    const sel = document.getElementById('meme-sel-' + i);
+    const fb = document.getElementById('meme-fb-' + i);
+    if(sel.value === memeAnswers[i]) {
+      correct++;
+      fb.textContent = '✅ Correct! | נכון!';
+      fb.className = 'feedback-msg correct';
+    } else {
+      fb.textContent = '❌ Try again! | נסו שוב!';
+      fb.className = 'feedback-msg incorrect';
+      if(memeAttempts.memes >= 2) {
+        sel.value = memeAnswers[i];
+        fb.textContent = '✅ Answer: ' + ['','A. Bullies control what others think','B. Bullying can move online','C. A true friend stands up for you'][i];
+        fb.className = 'feedback-msg correct';
+        sel.disabled = true;
+      }
+    }
+  });
+  scoreData['memes'] = { correct, total: 3, attempts: memeAttempts.memes };
+  updateGlobalScore();
+  const overall = document.getElementById('meme-overall-fb');
+  overall.textContent = correct === 3 ? '🎉 All correct! | הכל נכון!' : correct + '/3 correct. ' + (memeAttempts.memes >= 2 ? 'Answers shown. | תשובות הוצגו.' : 'Try again! | נסו שוב!');
+  overall.className = 'feedback-msg ' + (correct === 3 ? 'correct' : 'incorrect');
+  saveState();
+}
+
+// ─── APOSTROPHES ──────────────────────────────────────
+const aposCorrect = [1, 2]; // positions 1 & 2 are correct (that's not OK; He's really rude)
+const aposState = { 1: false, 2: false, 3: false };
+const aposAttempts = { count: 0 };
+
+function insertApos(n) {
+  const el = document.getElementById('apos-' + n);
+  if(el.classList.contains('correct') || el.classList.contains('incorrect')) return;
+  if(aposState[n]) {
+    aposState[n] = false;
+    el.textContent = '___';
+    el.classList.remove('filled');
+  } else {
+    aposState[n] = true;
+    el.textContent = "'s";
+    el.classList.add('filled');
+  }
+  saveState();
+}
+
+function checkApos() {
+  aposAttempts.count++;
+  const fb = document.getElementById('apos-fb');
+  let correct = 0;
+  [1,2,3].forEach(n => {
+    const el = document.getElementById('apos-' + n);
+    const shouldBe = aposCorrect.includes(n);
+    const isPlaced = aposState[n];
+    if(shouldBe && isPlaced) { correct++; el.style.color = 'var(--success)'; el.style.borderColor = 'var(--success)'; }
+    else if(!shouldBe && !isPlaced) { correct++; }
+    else { el.style.color = 'var(--error)'; el.style.borderColor = 'var(--error)'; }
+  });
+  scoreData['apos'] = { correct: correct===3?1:0, total: 1, attempts: aposAttempts.count };
+  updateGlobalScore();
+  if(correct === 3) {
+    fb.textContent = "🎉 Perfect! Both 's in the right place!";
+    fb.className = 'feedback-msg correct';
+  } else {
+    let msg = "❌ Not quite. ";
+    if(aposAttempts.count >= 2) {
+      msg += "Correct answer: 's goes after 'that' and after 'He'. | 's אחרי that ואחרי He.";
+      document.getElementById('apos-1').textContent = "'s";
+      document.getElementById('apos-2').textContent = "'s";
+      document.getElementById('apos-3').textContent = "___";
+    } else { msg += "Try again! | נסו שוב!"; }
+    fb.textContent = msg;
+    fb.className = 'feedback-msg incorrect';
+  }
+  saveState();
+}
+
+// ─── RESET TAB ────────────────────────────────────────
+function resetTab(tabId) {
+  if(!confirm('Reset all answers in this tab? | לאפס את כל התשובות בטאב הזה?')) return;
+  const tab = document.getElementById(tabId);
+  tab.querySelectorAll('textarea').forEach(el => { el.value = ''; el.disabled = false; });
+  tab.querySelectorAll('select').forEach(el => { el.value = ''; el.className = el.classList.contains('meme-sel') ? 'meme-sel' : 'inline-select'; el.disabled = false; });
+  tab.querySelectorAll('.feedback-msg').forEach(el => { el.textContent = ''; el.className = 'feedback-msg'; });
+  if(tabId === 'tab-dialogues') {
+    [1,2,3].forEach(n => {
+      const el = document.getElementById('apos-' + n);
+      if(el) { el.textContent = '___'; el.classList.remove('filled','correct','incorrect'); el.style.color=''; el.style.borderColor=''; aposState[n]=false; }
+    });
+    aposAttempts.count = 0;
+  }
+  saveState();
+}
+
+// ─── MEME CANVAS ──────────────────────────────────────
+let memeImg = null;
+function loadMemeImg(input) {
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => { memeImg = img; drawMeme(); };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function drawMeme() {
+  const canvas = document.getElementById('memeCanvas');
+  const ctx = canvas.getContext('2d');
+  const bg = document.getElementById('memeBg').value;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if(memeImg) {
+    ctx.drawImage(memeImg, 0, 0, canvas.width, canvas.height);
+  } else {
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'rgba(255,255,255,0.04)';
+    for(let i=0;i<canvas.width;i+=40){ctx.fillRect(i,0,1,canvas.height);}
+    for(let i=0;i<canvas.height;i+=40){ctx.fillRect(0,i,canvas.width,1);}
+  }
+  ctx.font = 'bold 26px Impact, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = 'black';
+  ctx.fillStyle = 'white';
+  const top = document.getElementById('memeTop').value.toUpperCase();
+  const bottom = document.getElementById('memeBottom').value.toUpperCase();
+  if(top) { ctx.strokeText(top, canvas.width/2, 40); ctx.fillText(top, canvas.width/2, 40); }
+  if(bottom) { ctx.strokeText(bottom, canvas.width/2, canvas.height-14); ctx.fillText(bottom, canvas.width/2, canvas.height-14); }
+}
+
+function downloadMeme() {
+  drawMeme();
+  const canvas = document.getElementById('memeCanvas');
+  const link = document.createElement('a');
+  link.download = 'my-bully-busters-meme.png';
+  link.href = canvas.toDataURL();
+  link.click();
+}
+
+// ─── INIT ─────────────────────────────────────────────
+window.onload = () => {
+  drawMeme();
+  loadState();
+};
+</script>
+</body>
+</html>
